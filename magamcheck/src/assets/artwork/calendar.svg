@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+<defs>
+ <linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#f7f9ff"/><stop offset="1" stop-color="#dee7f7"/></linearGradient>
+ <linearGradient id="blue" x2=".7" y2="1"><stop stop-color="#a4bcff"/><stop offset=".36" stop-color="#7a96f4"/><stop offset="1" stop-color="#5072d4"/></linearGradient>
+ <linearGradient id="side" x2=".2" y2="1"><stop stop-color="#6084e6"/><stop offset="1" stop-color="#435dae"/></linearGradient>
+ <linearGradient id="ring" x1="0" x2="1" y2=".3"><stop stop-color="#92a1c0"/><stop offset=".45" stop-color="#e7ecf6"/><stop offset=".65" stop-color="#c4cfe3"/><stop offset="1" stop-color="#a8b6d1"/></linearGradient>
+ <linearGradient id="tab" x2="1" y2="1"><stop stop-color="#9bb7fa"/><stop offset="1" stop-color="#647fd3"/></linearGradient>
+ <filter id="b"><feGaussianBlur stdDeviation="3.3"/></filter>
+</defs>
+<ellipse cx="78" cy="120" rx="39" ry="5.5" fill="#5a72ad" opacity=".18" filter="url(#b)"/>
+<g transform="rotate(9 73 72)">
+ <path d="M37 37q0-8 9-9l61-5q9 0 11 10l2 70q0 10-9 11l-64 5q-8 0-8-8Z" fill="url(#side)"/>
+ <g transform="matrix(1,-.09,0,1,0,6)">
+  <rect x="32" y="34" width="80" height="81" rx="7" fill="#c2d0e9"/>
+  <rect x="30" y="32" width="80" height="80" rx="6.5" fill="#e1e8f4"/>
+  <rect x="28" y="27" width="80" height="82" rx="7" fill="url(#paper)"/>
+  <path d="M28 34q0-7 7-7h66q7 0 7 7v17H28Z" fill="url(#blue)"/>
+  <path d="M35 29h64" fill="none" stroke="#bed0ff" stroke-width="1.8" stroke-linecap="round"/>
+  <g fill="#526ab5"><ellipse cx="46" cy="36" rx="5.8" ry="6.4"/><ellipse cx="90" cy="36" rx="5.8" ry="6.4"/></g>
+  <path d="M46 35V21q0-4 3-4m41 18V21q0-4 3-4" fill="none" stroke="url(#ring)" stroke-width="7.5" stroke-linecap="round"/>
+  <g fill="#c0d0ec"><rect x="40" y="61" width="12" height="10" rx="3"/><rect x="60" y="61" width="12" height="10" rx="3"/><rect x="81" y="61" width="12" height="10" rx="3"/><rect x="40" y="80" width="12" height="10" rx="3"/></g>
+  <rect x="58" y="78" width="17" height="16" rx="4.5" fill="url(#tab)"/><path d="m62 86 3 3 6-7" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="81" y="80" width="12" height="10" rx="3" fill="#c0d0ec"/>
+ </g>
+</g></svg>

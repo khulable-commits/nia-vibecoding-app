@@ -1,0 +1,50 @@
+.event-dialog {
+  width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; overflow: auto;
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-lg) + 3px); box-shadow: var(--shadow-lg);
+}
+.event-dialog[open] { animation: modal-in var(--motion-base) var(--ease); }
+.event-dialog::backdrop { background: color-mix(in srgb, var(--color-primary) 38%, transparent); backdrop-filter: blur(3px); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid var(--color-border); }
+.dialog-heading h2 { font-size: 22px; margin: 0; letter-spacing: -.75px; }
+.dialog-heading p { color: var(--color-muted); font-size: 13px; margin: 5px 0 0; }
+.dialog-heading .icon-plain { margin-top: -3px; margin-right: -4px; }
+.form-grid { padding: 21px 24px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; grid-column: 1/-1; min-width: 0; }
+.form-field.half { grid-column: auto; }
+.form-field label { font-weight: 700; font-size: 13px; }
+.form-field label span { color: var(--color-danger); font-size: 11px; }
+.form-field input, .form-field select {
+  width: 100%; min-width: 0; height: 42px; background: var(--color-surface); border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md); padding: 0 11px; font-size: 14px;
+}
+.form-field input::placeholder { color: var(--color-muted); opacity: .85; font-size: 13px; }
+.form-field input[aria-invalid="true"] { border-color: var(--color-danger); }
+.field-error, .form-alert { color: var(--color-danger); font-size: 12px; }
+.form-alert { padding: 10px; margin: 0 24px 16px; background: color-mix(in srgb, var(--color-danger) 5%, var(--color-surface)); border-radius: var(--radius-md); }
+.dialog-actions { border-top: 1px solid var(--color-border); background: var(--color-surface-2); display: flex; justify-content: flex-end; gap: 8px; padding: 15px 24px; }
+.primary-action, .secondary-action, .danger-action { min-height: 40px; padding: 0 17px; border: 1px solid transparent; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; }
+.primary-action { color: var(--color-primary-fg); background: var(--color-primary); }
+.primary-action:hover { background: var(--color-primary-strong); }
+.secondary-action { color: var(--color-text-2); background: var(--color-surface); border-color: var(--color-border); }
+.secondary-action:hover { border-color: var(--color-border-strong); }
+.danger-action { color: var(--color-primary-fg); background: var(--color-danger); }
+.primary-action:disabled, .danger-action:disabled, .secondary-action:disabled { opacity: .65; }
+.small-dialog { width: min(420px, calc(100% - 32px)); }
+.delete-content { padding: 18px 24px 22px; }
+.delete-content p { font-size: 14px; color: var(--color-muted); margin: 13px 0 0; }
+.delete-target { display: flex; align-items: center; gap: 9px; padding: 13px; background: var(--color-surface-2); border-radius: var(--radius-md); font-size: 14px; }
+.delete-target strong { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .event-dialog, .small-dialog { width: 100%; max-width: 100%; max-height: 93dvh; margin: auto 0 0; border-radius: 17px 17px 0 0; border-bottom: 0; }
+  .event-dialog::before { content: ''; display: block; width: 36px; height: 4px; margin: 9px auto 0; border-radius: 5px; background: var(--color-border-strong); }
+  .dialog-heading { padding: 15px 20px; }
+  .form-grid { padding: 17px 20px 20px; gap: 13px 9px; }
+  .form-field input, .form-field select { min-height: 45px; font-size: 16px; }
+  .dialog-actions { position: sticky; bottom: 0; padding: 12px 20px max(14px, env(safe-area-inset-bottom)); }
+  .dialog-actions button { min-height: 44px; }
+  .dialog-actions .primary-action, .dialog-actions .danger-action { flex: 1; }
+  .dialog-actions .secondary-action { flex: .55; }
+  .dialog-heading .icon-plain { width: 36px; height: 36px; }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+<defs><linearGradient id="p" x2=".8" y2="1"><stop stop-color="#f8dfb9"/><stop offset="1" stop-color="#e0b786"/></linearGradient><linearGradient id="r" x2=".8" y2="1"><stop stop-color="#b4c6ed"/><stop offset=".6" stop-color="#8ea4d3"/><stop offset="1" stop-color="#6d86bb"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<ellipse cx="73" cy="120" rx="35" ry="4" fill="#927e69" opacity=".19" filter="url(#s)"/>
+<path d="m30 57 50-10 32 16-3 45-48 14-29-20Z" fill="url(#p)"/><path d="m61 73 51-12-3 47-48 14Z" fill="#d7af80"/>
+<path d="m77 68 14-4-2 49-14 4Z" fill="url(#r)"/><path d="m39 59 11 4 1 52-10-6Z" fill="url(#r)"/>
+<path d="m25 55 53-14 38 18-53 17Z" fill="#f5dfbd"/><path d="m25 55 38 21v11L26 67Z" fill="url(#p)"/><path d="m63 76 53-17-1 12-52 16Z" fill="#e5c396"/>
+<path d="m41 50 14-3 37 19-14 5Z" fill="url(#r)"/><path d="m39 63 52-16 10 5-51 17Z" fill="#a1b2dc"/>
+<path d="m78 71 14-5v12l-14 4Zm-39-8 11 6v12l-11-6Z" fill="#8b9fc9"/>
+<path d="M71 54C42 61 30 26 46 25c12-1 20 17 25 29Zm0 0c23 5 36-28 21-29-11-1-20 17-21 29Z" fill="none" stroke="url(#r)" stroke-width="8" stroke-linecap="round"/><ellipse cx="70" cy="53" rx="7" ry="6" fill="#909fcb"/>
+</svg>
