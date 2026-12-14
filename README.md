@@ -12,6 +12,7 @@
 | 폴더 | 앱 이름 | 한 줄 설명 | 빌드 프리셋 |
 |---|---|---|---|
 | [`magamcheck/`](magamcheck/) | 마감체크 | 공공기관·브랜드 경품 이벤트를 마감 임박순으로 정리해 주는 응모 관리 대시보드 | 품질 우선 |
+| [`ai-hub-moa/`](ai-hub-moa/) | 오빗(Orbit) | 피클·클로드·제미나이·ChatGPT 등 7개 AI를 카드로 모아 프롬프트 하나로 옮겨 주는 모바일 다크모드 AI 런처 | 품질 우선 |
 
 ## magamcheck — 마감체크
 
@@ -23,6 +24,16 @@
 - 주요 파일: `src/components/events/EventBoard.tsx`, `EventCard.tsx`, `EventDialogs.tsx`, `src/lib/events.ts`
 - 스크린샷: `docs/screenshots/magamcheck.png`
 
+## ai-hub-moa — 오빗(Orbit) AI 워크스페이스
+
+여러 AI 서비스를 런처처럼 한 화면에 모은 모바일 허브입니다. 위쪽 프롬프트 콘솔에 질문을 한 번 쓰고 AI 카드를 누르면 클립보드로 복사되면서 해당 서비스가 새 탭으로 열립니다.
+카드 추가·수정·삭제, 즐겨찾기 상단 고정, 카테고리 필터, 사용 횟수 기반 `TOP 3` 순위, 최근 프롬프트 5개 재사용을 지원합니다. 피클·뮤즈는 공식 주소가 확정되지 않아 사용자가 직접 주소를 설정하도록 두었습니다.
+
+- 스택: React + TypeScript + Vite, Python(FastAPI) 백엔드 + SQLite
+- 실행: `cd ai-hub-moa && npm install && npm run dev` (백엔드는 `backend/main.py`)
+- 주요 파일: `src/components/PromptConsole.tsx`, `src/components/Library.tsx`, `src/components/Activity.tsx`, `src/lib/useHub.ts`
+- 스크린샷: `docs/screenshots/ai-hub-moa.png`
+
 ## 포인트 사용 요약
 
 바이브코딩 지원 포인트는 총 40,000P이며, 앱을 빌드할 때마다 소모됩니다.
@@ -31,3 +42,5 @@
 |---|---|---|---|
 | 2026-11-18 | (이전 회차) 연말정산 카드 황금비율 계산기 — 생성 1회 + 수정 2회 | 2,207P | 37,793P |
 | 2026-12-14 | 마감체크 빌드 1회 (품질 우선) | 5,442P | 32,351P |
+| 2026-12-14 | 오빗(Orbit) 빌드 1회 + 화면 렌더링 수정 1회 | 5,768P | 26,478P |
+| 2026-12-14 | 아키텍처 질문 1회 (앱 수정 없음) | 142P | 26,336P |

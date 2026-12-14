@@ -1,0 +1,54 @@
+.section-header,.section-heading,.section-icon,.sort-select,.category-filters,.category-filters button,.card-metadata,.category-tag,.use-count,.card-identity,.card-launch h3{display:flex;align-items:center}
+.section-header{justify-content:space-between;gap:12px;min-height:28px}
+.section-heading{gap:9px}
+.section-icon{color:var(--color-primary)}
+.section-heading h2{font-size:21px;letter-spacing:-.8px;line-height:1.3;font-weight:700}
+.count-badge{font:600 10px var(--mono);border-radius:5px;padding:3px 6px;background:var(--tag-grey);color:var(--text-soft);border:1px solid var(--border)}
+.sort-select{position:relative;gap:6px;font-size:11px;color:var(--color-muted)}
+.sort-select select{padding:7px 15px 7px 0;color:var(--text-soft);background:transparent;border:0;appearance:none;cursor:pointer;outline-offset:1px}
+.sort-select>svg:last-child{position:absolute;right:0;pointer-events:none}
+.sort-select option{background:var(--color-surface);color:var(--color-text)}
+.category-filters{gap:6px;margin:16px 0}
+.category-filters button{height:31px;justify-content:center;gap:6px;font-size:11px;color:var(--text-soft);border:1px solid var(--border);border-radius:7px;background:var(--panel);padding:0 12px;font-weight:550}
+.category-filters button:hover{background:var(--tag-grey);border-color:var(--border-strong)}
+.category-filters button.active{border-color:var(--color-primary);background:var(--color-primary);color:var(--ink)}
+.category-filters button.active svg{stroke-width:2}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.service-card{position:relative;isolation:isolate;background:var(--color-surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.service-card:hover{transform:translateY(-3px);border-color:var(--purple-border);box-shadow:var(--shadow)}
+.card-launch{width:100%;height:100%;text-align:left;background:transparent;display:flex;flex-direction:column;padding:19px 19px 0;border-radius:inherit;position:relative}
+.card-launch:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,#bba0de26,transparent 70%);transform:scale(.1);opacity:0;transition:transform .35s,opacity .3s;pointer-events:none}
+.card-launch:active:after{transform:scale(1.4);opacity:1}
+.card-launch:focus-visible{outline-offset:-3px}
+.card-more{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;color:var(--text-soft);background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.card-more:hover{background:var(--tag-grey);color:var(--color-text)}
+.card-identity{gap:10px}
+.pinned{color:var(--color-primary)}
+.service-logo{flex-shrink:0;display:inline-grid;place-items:center;border-radius:12px;background:var(--purple-dark);color:var(--color-primary);border:1px solid #ffffff0e}
+.logo-chatgpt{background:#a8dcc5;color:#163c32}
+.logo-claude{background:#e7b398;color:#4b2b22}
+.logo-gemini{background:#292a43;color:#b5a3f1}
+.logo-perplexity{background:#b1d9dc;color:#24434a}
+.logo-grok{background:#303036;color:#f5f4f6}
+.logo-pickle{background:#c2db91;color:#4c722d}
+.logo-muse{background:#d5b4ef;color:#55326e}
+.card-launch h3{gap:8px;margin-top:15px;letter-spacing:-.7px;font-size:21px;line-height:1.2;font-weight:660}
+.card-launch h3>svg{color:var(--color-muted);opacity:0;transform:translate(-3px,3px);transition:opacity .15s,transform .15s}
+.service-card:hover h3>svg,.card-launch:focus-visible h3>svg{opacity:.9;transform:none}
+.card-launch p{font-size:12px;color:var(--color-muted);letter-spacing:-.2px;line-height:1.7;margin-top:5px;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card-metadata{width:100%;justify-content:space-between;gap:5px;border-top:1px solid var(--border);margin-top:12px;padding:11px 0 12px}
+.category-tag{font-size:10px;line-height:1.4;gap:4px;padding:3px 7px;border-radius:5px;white-space:nowrap;background:var(--purple-dark);color:var(--color-primary)}
+.tag-대화{background:#2a352f;color:#abceba}
+.tag-검색{background:#26333c;color:#a1c8e4}
+.tag-개인비서{background:#352f3d;color:#c6aadd}
+.tag-창작{background:#3b3038;color:#dcafb7}
+.use-count{gap:3px;color:var(--color-muted);font-size:10px;white-space:nowrap}
+.add-tile{background:transparent;border:1px dashed var(--border-strong);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:175px;gap:5px;color:var(--color-muted)}
+.add-tile:hover{border-color:var(--color-primary);background:var(--panel)}
+.add-tile-icon{width:38px;height:38px;border:1px solid var(--border);background:var(--panel);border-radius:11px;display:grid;place-items:center;margin-bottom:6px}
+.add-tile strong{font-size:13px;font-weight:550;color:var(--text-soft)}
+.add-tile small{font-size:11px}
+.list-status{grid-column:1/-1;text-align:center;padding:35px 12px;color:var(--color-muted);border:1px dashed var(--border);border-radius:var(--radius);font-size:13px}
+.more-cards{width:100%;margin-top:12px;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.card-launch h3{max-width:100%}
+.card-launch h3>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
