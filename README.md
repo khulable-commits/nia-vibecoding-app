@@ -13,6 +13,7 @@
 |---|---|---|---|
 | [`magamcheck/`](magamcheck/) | 마감체크 | 공공기관·브랜드 경품 이벤트를 마감 임박순으로 정리해 주는 응모 관리 대시보드 | 품질 우선 |
 | [`ai-hub-moa/`](ai-hub-moa/) | 오빗(Orbit) | 피클·클로드·제미나이·ChatGPT 등 7개 AI를 카드로 모아 프롬프트 하나로 옮겨 주는 모바일 다크모드 AI 런처 | 품질 우선 |
+| [`harugyeol/`](harugyeol/) | 하루결 | 한 줄 회고와 6가지 감정을 기록하면 규칙 기반 코멘트와 감정 통계를 보여 주는 다이어리 | 품질 우선 |
 
 ## magamcheck — 마감체크
 
@@ -34,6 +35,15 @@
 - 주요 파일: `src/components/PromptConsole.tsx`, `src/components/Library.tsx`, `src/components/Activity.tsx`, `src/lib/useHub.ts`
 - 스크린샷: `docs/screenshots/ai-hub-moa.png`
 
+## harugyeol — 하루결 (한 줄 감정 다이어리)
+
+하루 한 줄 회고와 감정 태그(기쁨·평온·지침·불안·짜증·뿌듯함)를 저장하면 서버의 규칙 기반 생성기가 짧은 코멘트와 위로를 만들어 줍니다. 월 이동 달력, 연속 기록일(스트릭), 7일·30일 감정 분포와 자주 쓴 단어 10개, 전체 기록 JSON 내보내기를 지원합니다.
+
+- 스택: React + TypeScript + Vite, Python(FastAPI) 백엔드 + SQLite
+- 실행: `cd harugyeol && npm install && npm run dev` + `python backend/main.py`
+- 주요 파일: `src/components/Diary.tsx`, `src/components/Stats.tsx`, `src/components/TrendChart.tsx`, `backend/diary_logic.py`
+- 참고: 이 앱은 사이트 미리보기 서버가 기동되지 않아 **화면 캡처는 확보하지 못했고**, 코드(ZIP)와 빌드 산출물만 확보한 상태입니다. 로컬 실행으로 확인해야 합니다.
+
 ## 포인트 사용 요약
 
 바이브코딩 지원 포인트는 총 40,000P이며, 앱을 빌드할 때마다 소모됩니다.
@@ -44,3 +54,6 @@
 | 2026-12-14 | 마감체크 빌드 1회 (품질 우선) | 5,442P | 32,351P |
 | 2026-12-14 | 오빗(Orbit) 빌드 1회 + 화면 렌더링 수정 1회 | 5,768P | 26,478P |
 | 2026-12-14 | 아키텍처 질문 1회 (앱 수정 없음) | 142P | 26,336P |
+| 2026-12-14 | 하루결 빌드 1회 + 실패·수정 재시도 2회 (미리보기 서버 미기동) | 8,108P | 18,228P |
+
+> 참고: 하루결은 화면 미리보기가 뜨지 않은 채 빌드 시도가 여러 번 실패하며 포인트가 소모되었습니다. 남은 포인트(18,228P)는 12-23까지 하루 1회씩 정상 빌드로 소진하는 계획입니다.

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="245" viewBox="0 0 570 245">
+ <defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 0v4" stroke="#917953" stroke-width=".7" opacity=".48"/></pattern>
+  <linearGradient id="paper" x2="1" y2=".18"><stop stop-color="#fff9e9"/><stop offset=".8" stop-color="#fbf1dc"/><stop offset="1" stop-color="#d9caaa"/></linearGradient>
+  <linearGradient id="page" x2="1" y2=".2"><stop stop-color="#d5c2a2"/><stop offset=".08" stop-color="#f5e8ce"/><stop offset=".5" stop-color="#fffaec"/><stop offset="1" stop-color="#f8eed9"/></linearGradient>
+  <linearGradient id="ceramic" x2="1" y2=".33"><stop stop-color="#d4ba92"/><stop offset=".2" stop-color="#eddec3"/><stop offset=".62" stop-color="#f9edd8"/><stop offset="1" stop-color="#dec9a5"/></linearGradient>
+  <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/></filter><rect width="140" height="140" filter="url(#f)" opacity=".13"/></pattern>
+  <g id="scribble" stroke="#96866c" stroke-width="1.05" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M0 2q3 0 5-4c3-5-1 7 3 3s2 0 5 0q4 0 6-3m3 4c4-6 6 0 8-3s0 4 4 2q2 0 6-2m3 2q4 1 6-4c5-5-3 8 4 4l4-3q0 4 4 1t7-1m3 2c6-7 3 5 9-1"/>
+  </g>
+  <g id="olive-leaf"><path d="M0 0Q-9-13-30-13Q-23 1 0 0Z" fill="#a9ae86" stroke="#6c7357" stroke-width="1.1"/><path d="M-1 0q-13-7-24-11" fill="none" stroke="#7e8566" stroke-width=".8"/></g>
+ </defs>
+ <!-- botanical stem, hand inked -->
+ <g transform="translate(102,120) rotate(-18)" stroke-linecap="round">
+  <path d="M5 7C17-21 1-40-9-63s-7-31-20-46M8 0C16-27 2-42-7-63" stroke="#7a7d57" stroke-width="1.7" fill="none"/>
+  <use href="#olive-leaf" transform="translate(9 -13) rotate(-8) scale(.94)"/><use href="#olive-leaf" transform="translate(10 -22) rotate(100) scale(1.16 .95)"/>
+  <use href="#olive-leaf" transform="translate(6 -36) rotate(6) scale(1.23 .93)"/><use href="#olive-leaf" transform="translate(1 -48) rotate(97) scale(1.1 .85)"/>
+  <use href="#olive-leaf" transform="translate(-6 -59) rotate(1) scale(.96 .9)"/><use href="#olive-leaf" transform="translate(-11 -69) rotate(86) scale(1.02 .82)"/>
+  <use href="#olive-leaf" transform="translate(-15 -81) rotate(-2) scale(.8)"/><use href="#olive-leaf" transform="translate(-20 -92) rotate(83) scale(.86)"/>
+  <use href="#olive-leaf" transform="translate(-25 -102) rotate(28) scale(.72 .8)"/>
+ </g>
+ <!-- paper edge shadow and the brown linen cover -->
+ <g transform="translate(119 71) rotate(5 138 66) skewX(-25) scale(1.04 .79)" stroke="#765e47" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-1 9Q62-1 132 22Q194 3 268 3l2 159q-70-2-136 23L-2 168Z" fill="#a18b69" stroke="none" opacity=".18" transform="translate(-3 4)"/>
+  <path d="M-5 4Q59-6 132 14Q198-7 270-1l1 161q-70-3-137 20Q64 160-5 165Z" fill="#8f694f" stroke-width="2.3"/>
+  <path d="M-4 161q74-1 138 17q66-22 135-20" fill="none" stroke="#c7ac8d" stroke-width="2"/>
+  <path d="M0 3Q69-5 130 14Q196-8 265-2l1 156q-70-2-134 22q-61-21-132-17Z" fill="#d4c5a8" stroke-width="1.7"/>
+  <path d="M1 149q66-6 131 15q65-22 132-20M1 153q68-4 132 16q61-21 132-20M1 156q64-4 131 17q60-20 133-21" fill="none" stroke="#ac997c" stroke-width="1"/>
+  <path d="m220 150 1 27 6-4 5 4-1-29" fill="#a27654" stroke-width="1"/>
+  <path d="M0-2Q67-12 132 9l1 151Q68 139 1 145Z" fill="url(#paper)" stroke-width="1.7"/>
+  <path d="M132 9Q199-14 264-7l1 147q-66-2-132 20Z" fill="url(#page)" stroke-width="1.7"/>
+  <path d="M4 0Q65-9 127 10m10 1q66-21 123-16M5 140q67-3 119 15m17-1q56-18 120-17" fill="none" stroke="#d1bfa0" stroke-width="1"/>
+  <path d="M130 12v143m5-144-.6 143" fill="none" stroke="#bca98b" stroke-width="1"/>
+  <g opacity=".85" transform="rotate(3)">
+   <use href="#scribble" transform="translate(18 21) scale(.85 1.12)"/>
+   <g opacity=".82"><use href="#scribble" transform="translate(19 38) scale(1.17 .91)"/>
+   <use href="#scribble" transform="translate(18 48) scale(1.19 .87)"/>
+   <use href="#scribble" transform="translate(19 58) scale(.84 .94)"/>
+   <use href="#scribble" transform="translate(18 77) scale(1.22 .89)"/>
+   <use href="#scribble" transform="translate(18 87) scale(1.02 .93)"/>
+   <use href="#scribble" transform="translate(17 97) scale(1.1 .88)"/>
+   <use href="#scribble" transform="translate(18 107) scale(.57 .98)"/></g>
+  </g>
+  <g transform="translate(147 26) rotate(-6)" opacity=".78">
+   <use href="#scribble" transform="scale(.8 .94)"/>
+   <use href="#scribble" transform="translate(0 15) scale(1.2 1)"/>
+   <use href="#scribble" transform="translate(0 25) scale(1.14 .97)"/>
+   <use href="#scribble" transform="translate(-1 35) scale(.8 1)"/>
+  </g>
+  <!-- small pressed-flower study pencilled on the page -->
+  <g fill="#c2bea3" stroke="#969077" stroke-width=".95" transform="translate(195 122) rotate(18)">
+   <path d="M0 3q7-21 20-43M4-7q-19-3-17-16Q1-21 4-7Zm4-12q3-16 18-19q-2 15-18 19Zm4-9Q0-32-2-44q13 2 14 16Zm5-8q-2-11 9-17q2 9-9 17Z"/>
+  </g>
+  <path d="M0-2Q67-12 132 9Q199-14 264-7l1 147q-66-2-132 20Q68 139 1 145Z" fill="url(#grain)" stroke="none" opacity=".57"/>
+ </g>
+ <!-- teacup and saucer, with fine contour lines -->
+ <g transform="translate(434 90) rotate(-6)" stroke="#74614c" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="-2" cy="21" rx="66" ry="20" fill="#927b5c" stroke="none" opacity=".13"/>
+  <path d="M-64 10c-1-15 30-27 64-26S65-4 66 11S39 38 0 37S-63 26-64 10Z" fill="#ecddc3" stroke-width="1.8"/>
+  <ellipse cy="9" rx="62" ry="23" fill="#f6ead7" stroke-width="1.5"/>
+  <ellipse cy="10" rx="48" ry="16" fill="none" stroke="#b9a68a" stroke-width="1"/>
+  <ellipse cx="-3" cy="11" rx="36" ry="15" fill="url(#hatch)" stroke="none"/>
+  <path d="M30-34c25-16 33 12 16 27q-9 9-20 6l2-8q13-1 16-11c4-13-4-15-13-6Z" fill="url(#ceramic)" stroke-width="1.9"/>
+  <path d="M33-31q19-9 15 8m-19 20q10 0 15-7" fill="none" stroke="#a99478" stroke-width="1.1"/>
+  <path d="M-40-41q0 33 14 49c12 12 37 15 52-1q11-17 14-49Z" fill="url(#ceramic)" stroke-width="2"/>
+  <path d="M-37-31q4 30 15 39q10 5 15 5q-21-12-21-45Z" fill="url(#hatch)" stroke="none"/>
+  <ellipse cy="-40" rx="40" ry="15.5" fill="#fcf3df" stroke-width="2"/>
+  <ellipse cy="-40" rx="35.8" ry="11.7" fill="#d7c6a6" stroke-width="1.1"/>
+  <path d="M-34-36q9-12 33-12q25 0 35 12q-8 8-34 8q-22-1-34-8Z" fill="#896744" stroke-width="1.1"/>
+  <path d="M-27-37q11-7 25-7m7 0 6 .4M-28-10q3 9 8 13m4 3q8 5 15 5" fill="none" stroke="#c0a584" stroke-width="1.4"/>
+  <path d="M-2-60c-13-15 15-19 4-39m11 34c-4-8 9-14 5-23" stroke="#97846a" stroke-width="1.2" fill="none" opacity=".62"/>
+ </g>
+ <!-- diagonal fountain pen, nib to the left -->
+ <g transform="translate(326 207) rotate(-28)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m0 2 19-5 9-2h123q12 1 12 7q-3 5-14 5H25Z" fill="#8d7759" opacity=".19" transform="translate(0 5)"/>
+  <g stroke="#514a3e" stroke-width="1.4">
+   <path d="m0 1 14-8 10 1v9l-10 4Z" fill="#c7a774"/>
+   <path d="m1 1 16 .5m-3-8 4 5m-4 8 4-4" fill="none" stroke-width=".8"/>
+   <circle cx="17" cy="1" r="1.4" fill="#5a5042"/>
+   <path d="M22-6q9 3 22 0l3 1v11q-13-2-24-2Z" fill="#5f6054"/>
+   <path d="M43-6q56-1 108 0q9 0 11 5v4q-3 5-12 5L42 7Z" fill="#6f7162"/>
+   <path d="M46-6h4V7h-4Z" fill="#c9ad7f"/>
+   <path d="M53-3h93m-94 8h94" stroke="#979887" fill="none" stroke-width="1"/>
+   <path d="M116-6q12-3 32-3l6 3-3 2q-8-3-28-1l-8 3Z" fill="#b4a082" stroke-width="1"/>
+   <path d="M152-5q5 7-1 12" fill="none" stroke="#bcab8a"/>
+  </g>
+ </g>
+</svg>
