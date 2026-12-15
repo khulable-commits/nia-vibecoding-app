@@ -9,7 +9,7 @@ class HubApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // 상태 추론의 30분 강등이 시간이 지나도 반영되도록 주기 갱신을 걸어 둡니다.
-        WidgetRefreshWorker.schedule(this)
+        // 상태 추론 만료(30분·6시간)가 시간이 지나도 반영되도록 주기 갱신을 걸어 둡니다.
+        WidgetRefreshScheduler.schedulePeriodic(this)
     }
 }

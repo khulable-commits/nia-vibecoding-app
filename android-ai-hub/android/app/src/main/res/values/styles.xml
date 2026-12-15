@@ -1,2 +1,15 @@
-<!-- 앱의 기본 테마입니다. -->
-<resources xmlns:tools="http://schemas.android.com/tools"><style name="Theme.App" parent="android:style/Theme.Material.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:colorAccent">#00D8FF</item></style></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱의 기본 테마입니다. 위젯 클릭 중계 Activity는 화면 깜빡임 없이 끝나도록 투명 테마를 씁니다. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.App" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#00D8FF</item>
+    </style>
+
+    <style name="Theme.App.Transparent" parent="android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>

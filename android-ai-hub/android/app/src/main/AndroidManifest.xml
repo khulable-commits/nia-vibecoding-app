@@ -6,8 +6,6 @@
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-    <!-- One UI 절전 정책 안내용: 앱은 화면만 열고 최종 결정은 사용자가 합니다. -->
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- Android 11+ 패키지 가시성: 딥링크 확인과 런처 인텐트 조회에 필요합니다. -->
     <queries>
@@ -51,6 +49,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 위젯 행 클릭을 받는 내부 중계 Activity입니다. 외부에 노출하지 않고 최근 목록에도 남기지 않습니다. -->
+        <activity
+            android:name=".WidgetLaunchActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@style/Theme.App.Transparent" />
 
         <service
             android:name=".NotificationListener"

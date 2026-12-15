@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
                     onOpenNotificationSettings = { NotificationsAccess.openListenerSettings(this) },
                     onOpenUsageSettings = { NotificationsAccess.openUsageAccessSettings(this) },
                     onOpenBatterySettings = { BatteryOptimizationHelper.request(this) },
+                    onDeleteAllEvents = { viewModel.deleteAllEvents() },
                 )
             }
         }

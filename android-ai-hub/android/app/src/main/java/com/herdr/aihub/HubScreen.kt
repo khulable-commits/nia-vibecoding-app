@@ -21,6 +21,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
@@ -54,6 +55,7 @@ fun HubScreen(
     onOpenNotificationSettings: () -> Unit,
     onOpenUsageSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
+    onDeleteAllEvents: () -> Unit,
 ) {
     // 30분 무갱신 강등이 화면에서도 실제로 보이도록 주기적으로 시각을 갱신합니다.
     val now by produceState(initialValue = System.currentTimeMillis()) {
@@ -129,6 +131,9 @@ fun HubScreen(
             item { SectionTitle("최근 실행 로그") }
             item { LaunchLogSection(state.launchLog, now) }
 
+            item { SectionTitle("수집 데이터") }
+            item { DataControlSection(state.events.size, onDeleteAllEvents) }
+
             item { SectionTitle("이벤트 타임라인") }
             if (state.events.isEmpty()) {
                 item {
@@ -162,7 +167,7 @@ private fun buildStatuses(state: HubUiState, now: Long): List<AppStatusUi> =
         AppStatusUi(
             app = app,
             latest = latest,
-            inferred = StatusInference.infer(latest, now),
+            inferred = StatusInference.infer(latest, now, state.openedAtByPackage[app.packageName]),
             lastUsedAt = state.lastUsedByPackage[app.packageName],
         )
     }
@@ -321,5 +326,30 @@ private fun ListenerNoticeCard(onOpenNotificationSettings: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+/**
+ * 저장된 근거 문구를 보여 주고 즉시 삭제할 수 있게 합니다(사용자 제어·최소 보관).
+ * 원문은 저장하지 않고, 개인정보 패턴은 가린 뒤 최대 180자만 남깁니다.
+ */
+@Composable
+private fun DataControlSection(eventCount: Int, onDeleteAllEvents: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            text = "저장된 근거 ${eventCount}건 · 최대 7일 보관 · 원문 미저장",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        TextButton(onClick = onDeleteAllEvents, enabled = eventCount > 0) {
+            Text("수집 데이터 모두 삭제")
+        }
     }
 }

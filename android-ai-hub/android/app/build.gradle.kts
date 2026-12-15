@@ -43,7 +43,9 @@ android {
     }
 
     lint {
-        abortOnError = false
+        // 오류 0을 유지하면서, 새 오류가 들어오면 CI에서 바로 막히도록 합니다.
+        abortOnError = true
+        warningsAsErrors = false
     }
 }
 

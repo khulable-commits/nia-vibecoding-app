@@ -19,6 +19,8 @@ data class HubUiState(
     val onboarding: OnboardingState = OnboardingState(),
     val launchLog: List<LaunchLogEntry> = emptyList(),
     val lastUsedByPackage: Map<String, Long?> = emptyMap(),
+    /** 허브에서 마지막으로 연 시각입니다. 승인 대기 상태를 미확인으로 낮추는 데 씁니다. */
+    val openedAtByPackage: Map<String, Long> = emptyMap(),
     val listenerEnabled: Boolean = false,
 )
 
@@ -27,40 +29,58 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
     private val onboardingStore = OnboardingPreferences(application)
     private val launcher = LauncherRepository(application)
     private val usageRepository = UsageRepository(application)
+    private val launchOpenStore = LaunchOpenStore(application)
 
     private val launchLog = MutableStateFlow<List<LaunchLogEntry>>(emptyList())
     private val lastUsed = MutableStateFlow<Map<String, Long?>>(emptyMap())
     private val listenerEnabled = MutableStateFlow(NotificationsAccess.isListenerEnabled(application))
 
+    /** combine은 5개 흐름까지 타입이 있는 오버로드를 쓰므로 사용 기록과 실행 시각을 먼저 묶습니다. */
+    private val usageAndOpened = combine(lastUsed, launchOpenStore.openedAtByPackage) { usage, opened ->
+        usage to opened
+    }
+
     val uiState: StateFlow<HubUiState> = combine(
         hubApp.database.events().observeRecent(),
         onboardingStore.state,
         launchLog,
-        lastUsed,
+        usageAndOpened,
         listenerEnabled,
-    ) { events, onboarding, log, usage, listener ->
+    ) { events, onboarding, log, usageAndOpenedValue, listener ->
         HubUiState(
             events = events,
             onboarding = onboarding,
             launchLog = log,
-            lastUsedByPackage = usage,
+            lastUsedByPackage = usageAndOpenedValue.first,
+            openedAtByPackage = usageAndOpenedValue.second,
             listenerEnabled = listener,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HubUiState())
 
     /** 카드 탭: 딥링크 → 런처 순서로 시도하고 결과를 로그에 남깁니다. */
     fun launch(packageName: String) {
+        val openedAt = System.currentTimeMillis()
         val outcome = launcher.launch(packageName)
         val entry = LaunchLogEntry(
             appLabel = HubApps.labelOf(packageName),
             outcome = outcome,
-            at = System.currentTimeMillis(),
+            at = openedAt,
         )
         launchLog.update { current -> (listOf(entry) + current).take(MAX_LOG) }
+        // 앱을 열었으면 승인 대기 상태를 미확인으로 낮출 수 있도록 시각을 남깁니다.
+        viewModelScope.launch { launchOpenStore.markOpened(packageName, openedAt) }
     }
 
     fun completeCurrentStep(granted: Boolean) {
         viewModelScope.launch { onboardingStore.recordCurrentStep(granted) }
+    }
+
+    /** 사용자가 요청하면 저장된 근거 문구를 모두 지웁니다(최소 보관·사용자 제어). */
+    fun deleteAllEvents() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { hubApp.database.events().deleteAll() }
+            HubWidget.refresh(getApplication())
+        }
     }
 
     /** 화면 복귀 시 시스템 설정에서 바뀐 권한 상태를 다시 읽습니다. */
@@ -74,7 +94,6 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
             lastUsed.value = withContext(Dispatchers.IO) { usageRepository.lastUsedMap() }
         }
     }
-
 
     private companion object {
         const val MAX_LOG = 5

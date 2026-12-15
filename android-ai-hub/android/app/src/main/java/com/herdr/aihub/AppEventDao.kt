@@ -27,4 +27,14 @@ interface AppEventDao {
 
     @Query("DELETE FROM app_events WHERE detectedAt < :cutoff")
     suspend fun pruneBefore(cutoff: Long): Int
+
+    /** 사용자가 요청한 즉시 삭제입니다. */
+    @Query("DELETE FROM app_events")
+    suspend fun deleteAll(): Int
+
+    @Query("DELETE FROM app_events WHERE packageName = :packageName")
+    suspend fun deleteByPackageName(packageName: String): Int
+
+    @Query("SELECT COUNT(*) FROM app_events")
+    suspend fun count(): Int
 }

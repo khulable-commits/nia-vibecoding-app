@@ -10,11 +10,11 @@ class StatusInferenceTest {
 
     private val now = 1_700_000_000_000L
 
-    private fun event(type: String, detectedAt: Long = now - 1_000L): AppEventEntity = AppEventEntity(
+    private fun event(type: String, detectedAt: Long = now - 1_000L, evidence: String = "테스트 근거"): AppEventEntity = AppEventEntity(
         packageName = "ai.pickle.app",
         eventType = type,
         detectedAt = detectedAt,
-        evidence = "테스트 근거",
+        evidence = evidence,
         dedupeKey = "test-key",
     )
 
@@ -54,23 +54,55 @@ class StatusInferenceTest {
     }
 
     @Test
-    fun `대소문자가 다른 종류 값은 인식하지 못한다`() {
-        val result = StatusInference.infer(event("BLOCKED"), now)
-        assertEquals(HubStatus.UNKNOWN, result.status)
-        assertEquals(Confidence.LOW, result.confidence)
+    fun `완료와 진행은 30분이 지나면 미확인으로 강등한다`() {
+        listOf("done", "working").forEach { type ->
+            val stale = event(type, now - StatusInference.STALE_MS)
+            assertTrue("$type 은 30분 뒤 만료", StatusInference.isStale(stale, now))
+            assertEquals(HubStatus.UNKNOWN, StatusInference.infer(stale, now).status)
+        }
     }
 
     @Test
-    fun `정확히 30분이 지나면 미확인으로 강등한다`() {
+    fun `승인 대기는 30분이 지나도 유지된다`() {
         val result = StatusInference.infer(event("blocked", now - StatusInference.STALE_MS), now)
-        assertEquals(HubStatus.UNKNOWN, result.status)
-        assertEquals(Confidence.UNCONFIRMED, result.confidence)
+        assertEquals(HubStatus.BLOCKED, result.status)
+        assertFalse(StatusInference.isStale(event("blocked", now - (6L * 60L * 60L * 1000L - 1L)), now))
     }
 
     @Test
-    fun `30분 직전까지는 상태를 유지한다`() {
-        val result = StatusInference.infer(event("blocked", now - (StatusInference.STALE_MS - 1)), now)
+    fun `승인 대기는 6시간이 지나면 미확인으로 강등한다`() {
+        val stale = event("blocked", now - StatusInference.BLOCKED_STALE_MS)
+        assertTrue(StatusInference.isStale(stale, now))
+        assertEquals(HubStatus.UNKNOWN, StatusInference.infer(stale, now).status)
+    }
+
+    @Test
+    fun `허브에서 앱을 연 뒤에는 승인 대기를 미확인으로 낮춘다`() {
+        val blocked = event("blocked", now - 60_000L, evidence = "승인이 필요합니다")
+        val opened = StatusInference.infer(blocked, now, openedAt = now - 1_000L)
+        assertEquals(HubStatus.UNKNOWN, opened.status)
+        assertEquals(Confidence.LOW, opened.confidence)
+    }
+
+    @Test
+    fun `앱을 열기 전 이벤트라면 승인 대기를 유지한다`() {
+        val blocked = event("blocked", now - 1_000L, evidence = "승인이 필요합니다")
+        val result = StatusInference.infer(blocked, now, openedAt = now - 60_000L)
         assertEquals(HubStatus.BLOCKED, result.status)
+    }
+
+    @Test
+    fun `실패로 막힌 상태는 앱을 열어도 유지한다`() {
+        val error = event("blocked", now - 60_000L, evidence = "업로드 오류가 발생했습니다")
+        val result = StatusInference.infer(error, now, openedAt = now - 1_000L)
+        assertEquals(HubStatus.BLOCKED, result.status)
+    }
+
+    @Test
+    fun `실패로 막힌 상태는 2시간이 지나면 미확인이다`() {
+        val stale = event("blocked", now - StatusInference.ERROR_STALE_MS, evidence = "업로드 오류가 발생했습니다")
+        assertTrue(StatusInference.isStale(stale, now))
+        assertEquals(HubStatus.UNKNOWN, StatusInference.infer(stale, now).status)
     }
 
     @Test
@@ -82,7 +114,7 @@ class StatusInferenceTest {
 
     @Test
     fun `오래된 승인 대기 이벤트는 미확인이다`() {
-        val old = event("blocked", now - (31L * 60L * 1000L))
+        val old = event("blocked", now - (7L * 60L * 60L * 1000L))
         assertTrue(StatusInference.isStale(old, now))
         assertEquals(HubStatus.UNKNOWN, StatusInference.infer(old, now).status)
     }
