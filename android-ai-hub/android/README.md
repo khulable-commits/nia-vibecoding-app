@@ -20,7 +20,7 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties     # Windows: sdk.dir=C\:\\
 
 # 2) 빌드 · 테스트 · 설치
 ./gradlew :app:assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-./gradlew :app:testDebugUnitTest      # 단위 테스트 25건
+./gradlew :app:testDebugUnitTest      # 단위 테스트 31건
 ./gradlew :app:installDebug           # 연결된 폰/에뮬레이터에 설치
 ```
 
@@ -148,7 +148,7 @@ adb shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE
 
 - `StatusInferenceTest` 11건 — 상태 매핑, 30분 경계값(정확히 30분/29분59초), 미래 시각,
   라벨.
-- `NotificationClassifierTest` 8건 — 완료·승인·진행 우선순위("승인이 완료되었습니다"는
+- `NotificationClassifierTest` 9건 — 완료·승인·진행 우선순위("승인이 완료되었습니다"는
   완료), 증거 180자 절단, 이벤트 키 매핑.
 - `OnboardingStateTest` 6건 — 거부해도 다음 단계로 넘어가는 단계 계산.
 

@@ -11,12 +11,25 @@ object NotificationClassifier {
     /** 진행 중이라는 문구입니다. 진행률(%)도 포함합니다. */
     private val workingMarkers = listOf("진행", "처리 중", "처리중", "작업 중", "작업중", "%")
 
+    /**
+     * "완료"가 들어 있어도 종결이 아닌 조건·부정 표현입니다.
+     * 예: "승인을 완료하려면" 은 승인 대기이므로 완료로 분류하면 안 됩니다.
+     */
+    private val doneConditionalMarkers = listOf(
+        "완료하려면",
+        "완료해야",
+        "완료되지 않",
+        "완료 못",
+        "완료 전",
+    )
+
     const val EVIDENCE_MAX_LENGTH: Int = 180
     const val EMPTY_EVIDENCE: String = "알림 내용이 없어 상태를 확인할 수 없어요"
 
     /**
      * 문구에서 이벤트 종류를 고르는 규칙:
-     * 1. 완료 문구가 있으면 `DONE` ("승인이 완료되었습니다"를 승인 대기로 오인하지 않기 위해)
+     * 1. 완료 문구가 있고 조건·부정 표현이 없으면 `DONE`
+     *    ("승인이 완료되었습니다"는 완료, "승인을 완료하려면"은 완료가 아님)
      * 2. 승인·입력 문구가 있으면 `BLOCKED`
      * 3. 진행 문구가 있으면 `WORKING`
      * 4. 그 외에는 `UNKNOWN`
@@ -24,8 +37,9 @@ object NotificationClassifier {
     fun classify(text: String): HubEventType {
         val normalized = text.replace('\n', ' ').trim()
         if (normalized.isEmpty()) return HubEventType.UNKNOWN
+        val doneClaim = containsAny(normalized, doneMarkers) && !containsAny(normalized, doneConditionalMarkers)
         return when {
-            containsAny(normalized, doneMarkers) -> HubEventType.DONE
+            doneClaim -> HubEventType.DONE
             containsAny(normalized, blockedMarkers) -> HubEventType.BLOCKED
             containsAny(normalized, workingMarkers) -> HubEventType.WORKING
             else -> HubEventType.UNKNOWN

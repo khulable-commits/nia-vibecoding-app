@@ -25,6 +25,13 @@ class NotificationClassifierTest {
     }
 
     @Test
+    fun `완료가 조건·부정 표현으로 쓰이면 완료로 보지 않는다`() {
+        assertEquals(HubEventType.BLOCKED, NotificationClassifier.classify("승인을 완료하려면 대화를 확인하세요"))
+        assertEquals(HubEventType.BLOCKED, NotificationClassifier.classify("완료 전에 승인이 필요합니다"))
+        assertEquals(HubEventType.WORKING, NotificationClassifier.classify("작업이 완료되지 않아 진행 중입니다"))
+    }
+
+    @Test
     fun `진행 문구와 퍼센트는 작업 중으로 분류한다`() {
         assertEquals(HubEventType.WORKING, NotificationClassifier.classify("처리 중입니다"))
         assertEquals(HubEventType.WORKING, NotificationClassifier.classify("진행률 42%"))
