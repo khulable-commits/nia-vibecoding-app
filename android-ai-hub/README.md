@@ -9,7 +9,7 @@ NIA 모두의 AI 실험실 「모두의 AI 바이브코딩 V1.2」(품질 우선
 | 위치 | 내용 |
 |---|---|
 | `src/`, `index.html`, `backend/` | 폴드 화면을 재현한 **인터랙티브 시뮬레이터**(React + TypeScript + Vite, FastAPI + SQLite). 웹에서는 안드로이드 권한을 쓸 수 없으므로 화면·상태 추론·딥링크 흐름을 시뮬레이션으로 완성했습니다. |
-| `android/` | **실제 Android Kotlin/Compose 구현 소스**. Gradle(Kotlin DSL) 구조, `NotificationListenerService`, Room, DataStore 온보딩, Glance 위젯, 딥링크 런처, Compose 화면, README(권한·adb 테스트·딥링크 표)까지 포함합니다. 실기 빌드는 각 앱의 최신 패키지명·딥링크로 재검증이 필요합니다. |
+| `android/` | **실제 Android Kotlin/Compose 구현 소스**. Gradle(Kotlin DSL) 구조, `NotificationListenerService`, Room, DataStore 온보딩, Glance 위젯, WorkManager 주기 갱신, UsageStats 최근 사용, WindowSizeClass 폴드 분기, 딥링크 런처, Compose 화면, README(권한·adb 테스트·딥링크 표)까지 포함합니다. **2026-12-15 로컬에서 JDK 17 + Android SDK 35 + AGP 8.7.3 + Kotlin 2.0.21로 `assembleDebug`와 단위 테스트 30건 통과를 확인**했습니다. 실기 배포 전 각 앱의 최신 패키지명·딥링크는 `HubApps.kt` 한 곳에서 재검증하세요. |
 
 ## 설계 요약 (모두의AI 답변 반영)
 
@@ -53,3 +53,12 @@ Android 소스는 `android/README.md`를 참고하세요(권한 설정, `adb she
 | 2026-12-15 | 폴드 AI 허브 빌드 1회 (품질 우선) | 996P | 17,232P |
 | 2026-12-15 | HubViewModel·Glance 위젯·온보딩 3단계 보강 수정 1회 | 712P | 16,520P |
 | 2026-12-15 | AI 뽐내기 게시(익명, 게시글 4191) + 포인트 캡처 | 17P | 16,503P |
+
+## Android 빌드 검증 기록 (2026-12-15)
+
+- 환경: JDK 17(Temurin 17.0.21) + Android SDK platform 35 / build-tools 35.0.0 + AGP 8.7.3 + Kotlin 2.0.21 + Gradle 8.9
+- `./gradlew :app:assembleDebug` → APK 생성(`app/build/outputs/apk/debug/app-debug.apk`)
+- `./gradlew :app:testDebugUnitTest` → 30건 전부 통과
+- `./gradlew :app:lintDebug` → 오류 0
+- Room 코드 생성은 KSP(2.0.21-1.0.28), 스키마는 `android/app/schemas/`에 커밋
+- 모두의AI 리뷰 요청서: `android/docs/REVIEW-REQUEST.md`
