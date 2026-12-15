@@ -14,6 +14,7 @@
 | [`magamcheck/`](magamcheck/) | 마감체크 | 공공기관·브랜드 경품 이벤트를 마감 임박순으로 정리해 주는 응모 관리 대시보드 | 품질 우선 |
 | [`ai-hub-moa/`](ai-hub-moa/) | 오빗(Orbit) | 피클·클로드·제미나이·ChatGPT 등 7개 AI를 카드로 모아 프롬프트 하나로 옮겨 주는 모바일 다크모드 AI 런처 | 품질 우선 |
 | [`harugyeol/`](harugyeol/) | 하루결 | 한 줄 회고와 6가지 감정을 기록하면 규칙 기반 코멘트와 감정 통계를 보여 주는 다이어리 | 품질 우선 |
+| [`android-ai-hub/`](android-ai-hub/) | 폴드 AI 허브 | 폰 속 AI 앱(피클·뮤즈·클로드·제미나이)의 알림을 모아 작업 중/승인 대기/완료/미확인을 폴드 한 화면에 보여 주는 모바일 herdr (+ `android/`에 실제 Kotlin/Compose 소스) | 품질 우선 |
 
 ## magamcheck — 마감체크
 
@@ -44,6 +45,18 @@
 - 주요 파일: `src/components/Diary.tsx`, `src/components/Stats.tsx`, `src/components/TrendChart.tsx`, `backend/diary_logic.py`
 - 참고: 이 앱은 사이트 미리보기 서버가 기동되지 않아 **화면 캡처는 확보하지 못했고**, 코드(ZIP)와 빌드 산출물만 확보한 상태입니다. 로컬 실행으로 확인해야 합니다.
 
+## android-ai-hub — 폴드 AI 허브 (갤럭시 폴드용 Android AI Hub)
+
+2026-12-14 모두의AI(GPT-6.2 Astra)에게 물어본 아키텍처 답변을 그대로 지시서에 넣어 만든 앱입니다. Android 샌드박스 때문에 다른 앱의 내부 상태를 읽을 수 없다는 제약 아래에서, `NotificationListenerService`로 지정 패키지의 알림만 최소 메타데이터로 저장하고 `blocked`/`done`/`working`/`unknown` 상태로 추론해 폴드 커버·메인 화면과 위젯에 요약합니다.
+
+이 프로젝트는 산출물이 둘입니다. 웹에서는 권한을 쓸 수 없으므로 **폴드 시뮬레이터**(커버↔메인 전환, 상태 시뮬레이션 버튼, 딥링크 런처 테스트, 이벤트 타임라인, 3단계 권한 온보딩, 위젯 미리보기)로 화면과 흐름을 완성했고, 같은 저장소의 `android/` 폴더에 **실제 Kotlin/Compose 소스**(Gradle 구조, NotificationListener, Room, DataStore 온보딩, Glance 위젯, 딥링크 런처, 배터리 예외 안내, README)를 함께 두었습니다.
+
+- 스택: React + TypeScript + Vite, Python(FastAPI) + SQLite · Android는 Kotlin/Compose + Room + DataStore + Glance
+- 실행: `cd android-ai-hub && npm install && npm run dev`
+- 주요 파일: `src/App.tsx`, `src/components/AppCard.tsx`, `src/components/Timeline.tsx`, `src/components/WidgetPreview.tsx`, `android/app/src/main/java/com/herdr/aihub/`(NotificationListener·StatusInference·HubViewModel·HubWidget·OnboardingPreferences)
+- 스크린샷: `docs/screenshots/android-ai-hub-main.png`, `android-ai-hub-cover.png`, `android-ai-hub-interaction.png`
+- 비고: AI 뽐내기 게시판에 익명 등록(게시글 4191, 관리자 검수 대기). 게시된 프로젝트는 사이트에서 수정·삭제 불가 상태가 됩니다.
+
 ## 포인트 사용 요약
 
 바이브코딩 지원 포인트는 총 40,000P이며, 앱을 빌드할 때마다 소모됩니다.
@@ -55,5 +68,8 @@
 | 2026-12-14 | 오빗(Orbit) 빌드 1회 + 화면 렌더링 수정 1회 | 5,768P | 26,478P |
 | 2026-12-14 | 아키텍처 질문 1회 (앱 수정 없음) | 142P | 26,336P |
 | 2026-12-14 | 하루결 빌드 1회 + 실패·수정 재시도 2회 (미리보기 서버 미기동) | 8,108P | 18,228P |
+| 2026-12-15 | 폴드 AI 허브 빌드 1회 (품질 우선) | 996P | 17,232P |
+| 2026-12-15 | 폴드 AI 허브 보강 수정 1회 (HubViewModel·Glance 위젯·온보딩 3단계) | 712P | 16,520P |
+| 2026-12-15 | AI 뽐내기 게시(익명, 게시글 4191) | 17P | **16,503P** |
 
-> 참고: 하루결은 화면 미리보기가 뜨지 않은 채 빌드 시도가 여러 번 실패하며 포인트가 소모되었습니다. 남은 포인트(18,228P)는 12-23까지 하루 1회씩 정상 빌드로 소진하는 계획입니다.
+> 참고: 하루결은 화면 미리보기가 뜨지 않은 채 빌드 시도가 여러 번 실패하며 포인트가 소모되었습니다. 남은 포인트(16,503P)는 12-23까지 하루 1회씩 정상 빌드로 소진하는 계획입니다.
