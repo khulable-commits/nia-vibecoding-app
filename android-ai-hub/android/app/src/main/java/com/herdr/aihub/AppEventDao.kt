@@ -12,8 +12,8 @@ interface AppEventDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(event: AppEventEntity): Long
 
-    @Query("SELECT * FROM app_events ORDER BY detectedAt DESC, id DESC")
-    fun observeAll(): Flow<List<AppEventEntity>>
+    @Query("SELECT * FROM app_events ORDER BY detectedAt DESC, id DESC LIMIT :limit")
+    fun observeRecent(limit: Int = 200): Flow<List<AppEventEntity>>
 
     @Query("SELECT * FROM app_events WHERE packageName = :packageName ORDER BY detectedAt DESC, id DESC LIMIT 1")
     suspend fun latest(packageName: String): AppEventEntity?

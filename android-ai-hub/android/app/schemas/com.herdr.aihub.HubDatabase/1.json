@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "876b17e090abbea3afa06259d1d74fe0",
+    "identityHash": "5d5d5120d921fd1ae88bdd674c06bc31",
     "entities": [
       {
         "tableName": "app_events",
@@ -60,6 +60,25 @@
             ],
             "orders": [],
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_app_events_dedupeKey` ON `${TABLE_NAME}` (`dedupeKey`)"
+          },
+          {
+            "name": "index_app_events_detectedAt",
+            "unique": false,
+            "columnNames": [
+              "detectedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_app_events_detectedAt` ON `${TABLE_NAME}` (`detectedAt`)"
+          },
+          {
+            "name": "index_app_events_packageName_detectedAt",
+            "unique": false,
+            "columnNames": [
+              "packageName",
+              "detectedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_app_events_packageName_detectedAt` ON `${TABLE_NAME}` (`packageName`, `detectedAt`)"
           }
         ],
         "foreignKeys": []
@@ -68,7 +87,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '876b17e090abbea3afa06259d1d74fe0')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5d5d5120d921fd1ae88bdd674c06bc31')"
     ]
   }
 }

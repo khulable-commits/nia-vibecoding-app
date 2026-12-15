@@ -33,7 +33,7 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
     private val listenerEnabled = MutableStateFlow(NotificationsAccess.isListenerEnabled(application))
 
     val uiState: StateFlow<HubUiState> = combine(
-        hubApp.database.events().observeAll(),
+        hubApp.database.events().observeRecent(),
         onboardingStore.state,
         launchLog,
         lastUsed,

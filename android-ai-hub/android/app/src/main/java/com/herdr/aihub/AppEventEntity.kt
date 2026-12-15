@@ -5,7 +5,15 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "app_events", indices = [Index(value = ["dedupeKey"], unique = true)])
+@Entity(
+    tableName = "app_events",
+    indices = [
+        Index(value = ["dedupeKey"], unique = true),
+        // 7일 보관 정리(pruneBefore)와 최신순 조회가 인덱스를 타도록 합니다.
+        Index(value = ["detectedAt"]),
+        Index(value = ["packageName", "detectedAt"]),
+    ],
+)
 data class AppEventEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val packageName: String,
