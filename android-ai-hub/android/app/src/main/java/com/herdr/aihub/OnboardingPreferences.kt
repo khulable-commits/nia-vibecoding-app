@@ -2,6 +2,7 @@
 package com.herdr.aihub
 
 import android.content.Context
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
@@ -18,6 +19,7 @@ data class OnboardingState(
     val batteryReviewed: Boolean = false,
     val batteryDeferred: Boolean = false,
 ) {
+    /** 0: 알림 접근, 1: 사용 기록, 2: 배터리 예외, 3: 온보딩 완료 */
     val currentStep: Int
         get() = when {
             !notificationsAllowed && !notificationsDeclined -> 0
@@ -37,24 +39,61 @@ class OnboardingPreferences(private val context: Context) {
         val batteryDeferred = booleanPreferencesKey("battery_deferred")
     }
 
-    val state: Flow<OnboardingState> = context.onboardingDataStore.data.map { prefs ->
-        OnboardingState(
-            notificationsAllowed = prefs[Keys.notificationsAllowed] ?: false,
-            notificationsDeclined = prefs[Keys.notificationsDeclined] ?: false,
-            usageAllowed = prefs[Keys.usageAllowed] ?: false,
-            usageDeclined = prefs[Keys.usageDeclined] ?: false,
-            batteryReviewed = prefs[Keys.batteryReviewed] ?: false,
-            batteryDeferred = prefs[Keys.batteryDeferred] ?: false,
-        )
-    }
+    val state: Flow<OnboardingState> = context.onboardingDataStore.data.map { prefs -> read(prefs) }
 
-    suspend fun recordCurrentDecision(state: OnboardingState, granted: Boolean) {
+    /**
+     * 지금 단계의 선택을 기록합니다. 단계 판단과 기록을 같은 DataStore 트랜잭션에서 처리해
+     * 화면이 구독 중이 아니어도 엉뚱한 단계가 저장되지 않습니다.
+     */
+    suspend fun recordCurrentStep(granted: Boolean) {
         context.onboardingDataStore.edit { prefs ->
-            when (state.currentStep) {
-                0 -> if (granted) prefs[Keys.notificationsAllowed] = true else prefs[Keys.notificationsDeclined] = true
-                1 -> if (granted) prefs[Keys.usageAllowed] = true else prefs[Keys.usageDeclined] = true
-                2 -> if (granted) prefs[Keys.batteryReviewed] = true else prefs[Keys.batteryDeferred] = true
+            when (read(prefs).currentStep) {
+                0 -> if (granted) {
+                    prefs[Keys.notificationsAllowed] = true
+                    prefs[Keys.notificationsDeclined] = false
+                } else {
+                    prefs[Keys.notificationsDeclined] = true
+                }
+
+                1 -> if (granted) {
+                    prefs[Keys.usageAllowed] = true
+                    prefs[Keys.usageDeclined] = false
+                } else {
+                    prefs[Keys.usageDeclined] = true
+                }
+
+                2 -> if (granted) {
+                    prefs[Keys.batteryReviewed] = true
+                    prefs[Keys.batteryDeferred] = false
+                } else {
+                    prefs[Keys.batteryDeferred] = true
+                }
             }
         }
     }
+
+    /** 시스템 설정에서 알림 접근을 실제로 켠 것이 확인되면 1단계를 통과 처리합니다. */
+    suspend fun markNotificationsAllowed() {
+        context.onboardingDataStore.edit { prefs ->
+            prefs[Keys.notificationsAllowed] = true
+            prefs[Keys.notificationsDeclined] = false
+        }
+    }
+
+    /** 사용 기록 권한이 실제로 허용되면 2단계도 통과 처리합니다. */
+    suspend fun markUsageAllowed() {
+        context.onboardingDataStore.edit { prefs ->
+            prefs[Keys.usageAllowed] = true
+            prefs[Keys.usageDeclined] = false
+        }
+    }
+
+    private fun read(prefs: Preferences): OnboardingState = OnboardingState(
+        notificationsAllowed = prefs[Keys.notificationsAllowed] ?: false,
+        notificationsDeclined = prefs[Keys.notificationsDeclined] ?: false,
+        usageAllowed = prefs[Keys.usageAllowed] ?: false,
+        usageDeclined = prefs[Keys.usageDeclined] ?: false,
+        batteryReviewed = prefs[Keys.batteryReviewed] ?: false,
+        batteryDeferred = prefs[Keys.batteryDeferred] ?: false,
+    )
 }

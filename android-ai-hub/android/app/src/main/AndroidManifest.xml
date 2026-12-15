@@ -1,15 +1,77 @@
-<!-- 알림 접근 서비스와 위젯을 선언하는 매니페스트입니다. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+<!-- 알림 접근 서비스·위젯·패키지 가시성을 선언하는 매니페스트입니다. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 선택 권한: 사용자가 직접 허용해야 하며, 거부되면 '최근 사용' 칸만 숨깁니다. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- One UI 절전 정책 안내용: 앱은 화면만 열고 최종 결정은 사용자가 합니다. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <application android:name=".HubApplication" android:label="AI Hub for Galaxy Fold" android:theme="@style/Theme.App">
-        <activity android:name=".MainActivity" android:exported="true">
-            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+
+    <!-- Android 11+ 패키지 가시성: 딥링크 확인과 런처 인텐트 조회에 필요합니다. -->
+    <queries>
+        <package android:name="ai.pickle.app" />
+        <package android:name="com.muse.ai" />
+        <package android:name="com.anthropic.claude" />
+        <package android:name="com.google.android.apps.bard" />
+
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="pickle" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="muse" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="claude" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="gemini" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".HubApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
-        <service android:name=".NotificationListener" android:label="AI Hub 알림 수집" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="true">
-            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+
+        <service
+            android:name=".NotificationListener"
+            android:exported="true"
+            android:label="AI Hub 알림 수집"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
         </service>
-        <receiver android:name=".HubWidget" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hub_widget_info" /></receiver>
+
+        <receiver
+            android:name=".HubWidget"
+            android:exported="true"
+            android:label="폴드 AI 허브 위젯">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hub_widget_info" />
+        </receiver>
     </application>
 </manifest>

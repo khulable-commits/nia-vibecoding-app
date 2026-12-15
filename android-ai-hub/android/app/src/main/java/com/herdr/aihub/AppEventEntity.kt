@@ -9,8 +9,9 @@ import androidx.room.PrimaryKey
 data class AppEventEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val packageName: String,
+    /** [HubEventType.key] 값: blocked / done / working / unknown */
     val eventType: String,
     val detectedAt: Long,
     val evidence: String,
-    val dedupeKey: String
+    val dedupeKey: String,
 )

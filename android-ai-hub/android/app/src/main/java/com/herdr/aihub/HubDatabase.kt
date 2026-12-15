@@ -4,5 +4,5 @@ package com.herdr.aihub
 import androidx.room.Database
 import androidx.room.RoomDatabase
 
-@Database(entities = [AppEventEntity::class], version = 1, exportSchema = false)
+@Database(entities = [AppEventEntity::class], version = 1, exportSchema = true)
 abstract class HubDatabase : RoomDatabase() { abstract fun events(): AppEventDao }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 네온 다크 컨셉의 간단한 허브 아이콘 전면 레이어입니다(중앙 노드 + 4개 앱 노드). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00D8FF"
+        android:pathData="M54,50m-7,0a7,7 0,1 0,14 0a7,7 0,1 0,-14 0" />
+    <path
+        android:fillColor="#7C5CFF"
+        android:pathData="M38,34m-4,0a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
+    <path
+        android:fillColor="#38E08E"
+        android:pathData="M70,34m-4,0a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
+    <path
+        android:fillColor="#FFB020"
+        android:pathData="M38,66m-4,0a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
+    <path
+        android:fillColor="#00D8FF"
+        android:pathData="M70,66m-4,0a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
+    <path
+        android:strokeColor="#00D8FF"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.55"
+        android:pathData="M54,50 L38,34 M54,50 L70,34 M54,50 L38,66 M54,50 L70,66" />
+</vector>

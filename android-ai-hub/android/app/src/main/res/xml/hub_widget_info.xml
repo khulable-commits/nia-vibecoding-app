@@ -1,2 +1,11 @@
-<!-- 홈 화면 위젯의 기본 크기를 정의합니다. -->
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="180dp" android:minHeight="110dp" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" />
+<!-- 홈 화면 위젯의 크기·갱신 정책을 정의합니다. 갱신은 WorkManager가 담당합니다. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />
