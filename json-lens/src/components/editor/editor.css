@@ -1,0 +1,145 @@
+.jl-editor {
+  --editor-valid: #146b50; --editor-dot: #24a77b;
+  --editor-badge-a: #ede9fd; --editor-badge-a-text: #613ac4;
+  --editor-badge-b: #dcf7ef; --editor-badge-b-text: #11735f;
+  --editor-badge-a-line: #d6c6f5; --editor-badge-b-line: #afe2d3;
+  --editor-added-bg: #eef9f3; --editor-added-line: #83c7a7;
+  --editor-removed-bg: #fdf0f3; --editor-removed-line: #dda2b1;
+  --editor-key: #704ac7; --editor-string: #087967; --editor-number: #ab5012;
+  --editor-literal: #245db5; --editor-punct: #626c82;
+  --editor-error: #ab2e4c; --editor-error-bg: #fff0f3; --editor-warning: #8a5010;
+  --editor-selection: #7956d74a; --editor-marked: #805be619;
+  background: var(--color-surface, #fff); color: var(--color-text, #1c2436);
+  border: 1px solid var(--color-border, #e3e5ee); border-radius: 12px;
+  min-inline-size: 0; overflow: hidden; container-type: inline-size;
+}
+html[data-theme='dark'] .jl-editor {
+  --editor-valid: #87dbb8; --editor-dot: #48c998;
+  --editor-badge-a: #392956; --editor-badge-a-text: #d7bfff;
+  --editor-badge-b: #183a34; --editor-badge-b-text: #91e5cb;
+  --editor-badge-a-line: #634f87; --editor-badge-b-line: #356557;
+  --editor-added-bg: #243633; --editor-added-line: #4c9277;
+  --editor-removed-bg: #392b37; --editor-removed-line: #a3657b;
+  --editor-key: #c9aaff; --editor-string: #76d8b9; --editor-number: #ffb27c;
+  --editor-literal: #93c4ff; --editor-punct: #b5bdd1;
+  --editor-error: #ff9bb3; --editor-error-bg: #402432; --editor-warning: #ffcd84;
+  --editor-selection: #a387fb54; --editor-marked: #a387fb24;
+}
+.jl-editor-head {
+  display: flex; align-items: center; gap: 9px; min-height: 51px; padding: 9px 14px;
+  background: var(--color-soft, #f7f8fb); border-bottom: 1px solid var(--color-border, #e3e5ee);
+  box-sizing: border-box;
+}
+.jl-editor-head h2 { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 750; white-space: nowrap; }
+.jl-editor-side {
+  display: grid; place-items: center; inline-size: 26px; block-size: 26px; flex: none;
+  border-radius: 7px; font-size: 13px; font-weight: 750;
+}
+.jl-editor-side-a { background: var(--editor-badge-a); color: var(--editor-badge-a-text); border: 1px solid var(--editor-badge-a-line); }
+.jl-editor-side-b { background: var(--editor-badge-b); color: var(--editor-badge-b-text); border: 1px solid var(--editor-badge-b-line); }
+.jl-editor-file {
+  min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--color-muted, #68738a); font: 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.jl-editor-state {
+  margin-inline-start: auto; display: inline-flex; align-items: center; gap: 5px;
+  color: var(--color-muted, #68738a); font-size: 11px; font-weight: 650; white-space: nowrap;
+}
+.jl-editor-state i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; }
+.jl-editor-state.is-valid { color: var(--editor-valid); }
+.jl-editor-state.is-valid i { background: var(--editor-dot); }
+.jl-editor-state.is-invalid { color: var(--editor-error); }
+.jl-editor-tools {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 8px 11px;
+  border-bottom: 1px solid var(--color-border, #e3e5ee);
+}
+.jl-editor-tools button, .jl-editor-tools select {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-block-size: 29px; padding: 0 7px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: var(--color-text, #1c2436); font: inherit; font-size: 11.5px; font-weight: 600;
+  white-space: nowrap; cursor: pointer;
+}
+.jl-editor-tools button:enabled:hover, .jl-editor-tools select:hover { background: var(--color-soft, #f7f8fb); }
+.jl-editor-tools button:disabled { opacity: .45; cursor: not-allowed; }
+.jl-editor-tools button:focus-visible, .jl-editor-tools select:focus-visible {
+  outline: 2px solid var(--color-primary, #7047d4); outline-offset: 1px; z-index: 1;
+}
+.jl-editor-tools svg { color: var(--color-muted, #68738a); flex: none; }
+.jl-editor-format {
+  display: inline-flex; align-items: stretch; border: 1px solid var(--color-border, #e3e5ee);
+  border-radius: 7px; background: var(--color-surface, #fff);
+}
+.jl-editor-format button, .jl-editor-format select { min-block-size: 27px; border: 0; }
+.jl-editor-format button { border-start-end-radius: 0; border-end-end-radius: 0; }
+.jl-editor-format label { position: relative; border-inline-start: 1px solid var(--color-border, #e3e5ee); }
+.jl-editor-format label svg { position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.jl-editor-format select { appearance: none; padding-inline: 6px 18px; border-start-start-radius: 0; border-end-start-radius: 0; }
+.jl-editor-format option { background: var(--color-surface, #fff); color: var(--color-text, #1c2436); }
+.jl-editor-divider { inline-size: 1px; block-size: 16px; background: var(--color-border, #e3e5ee); }
+.jl-editor-tools .jl-editor-sample { margin-inline-start: auto; color: var(--color-primary, #7047d4); }
+.jl-editor-sample svg { color: currentColor; }
+.jl-editor-code { display: flex; block-size: 270px; min-inline-size: 0; }
+.jl-editor-mono, .jl-editor-gutter {
+  font: 12px/20px ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-variant-ligatures: none; letter-spacing: normal; word-spacing: normal; tab-size: 4;
+}
+.jl-editor-gutter {
+  box-sizing: border-box; position: relative; overflow: hidden; user-select: none; flex: none;
+  text-align: end; color: var(--color-muted, #68738a); background: var(--color-soft, #f7f8fb);
+  border-inline-end: 1px solid var(--color-border, #e3e5ee);
+}
+.jl-editor-gutter div { position: absolute; inset-inline: 0; padding-inline-end: 10px; }
+.jl-editor-gutter .is-error { color: var(--editor-error); background: var(--editor-error-bg); font-weight: 700; }
+.jl-editor-input-area { position: relative; flex: 1; min-inline-size: 0; overflow: hidden; }
+.jl-editor-render { position: absolute; inset: 0 auto auto 0; pointer-events: none; overflow: hidden; }
+.jl-editor-row { position: absolute; inset-inline: 0; height: 20px; }
+.jl-editor-row.is-error { background: var(--editor-error-bg); }
+.jl-editor-row.is-marked, .jl-editor-gutter .is-marked { background: var(--editor-marked); }
+.jl-editor-row.is-added, .jl-editor-gutter .is-added { background: var(--editor-added-bg); }
+.jl-editor-row.is-removed, .jl-editor-gutter .is-removed { background: var(--editor-removed-bg); }
+.jl-editor-gutter .is-added { border-inline-start: 2px solid var(--editor-added-line); }
+.jl-editor-gutter .is-removed { border-inline-start: 2px solid var(--editor-removed-line); }
+.jl-editor-row pre { position: absolute; top: 0; margin: 0; padding: 0; white-space: pre; color: var(--color-text, #1c2436); }
+.jl-editor-token-key { color: var(--editor-key); }
+.jl-editor-token-string { color: var(--editor-string); }
+.jl-editor-token-number { color: var(--editor-number); }
+.jl-editor-token-literal { color: var(--editor-literal); }
+.jl-editor-token-punct { color: var(--editor-punct); }
+.jl-editor-input-area textarea {
+  position: relative; z-index: 1; display: block; inline-size: 100%; block-size: 100%; box-sizing: border-box;
+  margin: 0; border: 0; border-radius: 0; padding: 12px 14px; resize: none; overflow: auto;
+  white-space: pre; overflow-wrap: normal; direction: ltr;
+  background: transparent; color: transparent; caret-color: var(--color-text, #1c2436);
+}
+.jl-editor-input-area textarea:focus-visible { outline: 2px solid var(--color-primary, #7047d4); outline-offset: -2px; }
+.jl-editor-input-area textarea::selection { color: transparent; background: var(--editor-selection); }
+.jl-editor-measure { position: absolute; inset: 0 auto auto 0; white-space: pre; visibility: hidden; pointer-events: none; }
+.jl-editor-placeholder { position: absolute; inset: 12px auto auto 14px; color: var(--color-muted, #68738a); pointer-events: none; }
+.jl-editor-alerts:not(:empty) { border-top: 1px solid var(--color-border, #e3e5ee); padding: 8px 12px; font-size: 12px; line-height: 1.5; }
+.jl-editor-error { color: var(--editor-error); overflow-wrap: anywhere; }
+.jl-editor-warning { color: var(--editor-warning); }
+.jl-editor-status {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 11px; padding: 7px 13px;
+  min-height: 34px; box-sizing: border-box; border-top: 1px solid var(--color-border, #e3e5ee);
+  background: var(--color-soft, #f7f8fb); color: var(--color-muted, #68738a); font-size: 11px;
+}
+.jl-editor-status span + span { padding-inline-start: 10px; border-inline-start: 1px solid var(--color-border, #e3e5ee); }
+.jl-editor-status code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--color-text, #1c2436); }
+.jl-editor-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+@container (max-width: 385px) {
+  .jl-editor-file { display: none; }
+  .jl-editor-tools { gap: 3px; padding-inline: 8px; }
+  .jl-editor-tools button { padding-inline: 5px; }
+  .jl-editor-tools button:not(.jl-editor-sample) svg { display: none; }
+}
+@media (pointer: coarse) {
+  .jl-editor-tools button, .jl-editor-tools select { min-block-size: 34px; }
+}
+@media (forced-colors: active) {
+  .jl-editor-render, .jl-editor-placeholder { visibility: hidden; }
+  .jl-editor-input-area textarea { color: CanvasText; caret-color: CanvasText; }
+  .jl-editor-input-area textarea::selection { color: HighlightText; background: Highlight; }
+  .jl-editor-gutter .is-error { border-inline-end: 2px solid Mark; }
+  .jl-editor-gutter .is-added { border-inline-start-color: Highlight; }
+  .jl-editor-gutter .is-removed { border-inline-start-color: Mark; }
+}

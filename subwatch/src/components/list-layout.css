@@ -1,0 +1,35 @@
+/* Keep the title, filters and action in one scan line on wider workspaces. */
+@media (min-width: 1040px) {
+  .sw-subscriptions { position: relative; }
+  .sw-sub-toolbar { position: absolute; right: 128px; top: 5px; margin: 0; gap: 22px; }
+  .sw-section-header { min-height: 49px; margin-bottom: 17px; }
+  .sw-sub-toolbar > .sw-toggle { border-left: 1px solid var(--border); padding-left: 18px; }
+}
+.sw-section-eyebrow { font-family: var(--mono); letter-spacing: 1.6px; font-weight: 600; }
+.sw-section-title h2 { font-weight: 680; }
+.sw-sub-grid { gap: 14px; }
+.sw-sub-card { padding: 18px 18px 12px; }
+.sw-sub-card-header { gap: 10px; }
+.sw-sub-card .sw-sub-identity { margin: 0; flex: 1; min-width: 0; }
+.sw-sub-identity h3 { font-weight: 650; font-size: 16px; }
+.sw-sub-card .sw-sub-tile { width: 39px; height: 39px; }
+.sw-sub-card .sw-sub-price { margin: 19px 0 14px; }
+.sw-sub-price strong { font-weight: 650; font-size: 23px; }
+.sw-sub-card-actions .sw-icon-button { width: 26px; }
+.sw-sub-card-meta { padding: 12px 0 9px; }
+.sw-sub-card-footer { padding-top: 5px; }
+.sw-sub-card-footer .sw-toggle-track { width: 24px; flex-basis: 24px; height: 14px; }
+.sw-sub-card-footer .sw-toggle-track::after { width: 10px; height: 10px; }
+.sw-sub-card-footer .sw-toggle input:checked + .sw-toggle-track::after { transform: translateX(10px); }
+.sw-sub-card-footer .sw-toggle { font-size: 11px; font-weight: 500; }
+.sw-sub-card--cancelled .sw-sub-identity { color: var(--color-muted); }
+.sw-sub-card--cancelled .sw-sub-price { color: var(--color-muted); }
+.sw-sub-status { font-weight: 600; }
+.sw-sub-status--cancelled { background: var(--border); color: var(--color-muted); }
+.sw-sub-tile--cloud { --sw-tile-bg: #e5f4f1; --sw-tile-ink: #407f78; }
+.sw-sub-tile--ai { --sw-tile-bg: #eaf0fa; --sw-tile-ink: #56729f; }
+.sw-sub-tile--news { --sw-tile-bg: #faf0ec; --sw-tile-ink: #a06552; }
+[data-theme='dark'] .sw-sub-tile--ai { --sw-tile-bg: #2a3548; --sw-tile-ink: #b6c9ec; }
+.sw-sub-button--primary { background: #336cdb; }
+.sw-sub-button--primary:hover { background: #2358bb; }
+.sw-subscriptions .sw-sub-select select { font-weight: 500; }

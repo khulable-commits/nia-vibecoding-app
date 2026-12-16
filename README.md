@@ -17,6 +17,8 @@
 | [`android-ai-hub/`](android-ai-hub/) | 폴드 AI 허브 | 폰 속 AI 앱(피클·뮤즈·클로드·제미나이)의 알림을 모아 작업 중/승인 대기/완료/미확인을 폴드 한 화면에 보여 주는 모바일 herdr (+ `android/`에 실제 Kotlin/Compose 소스) | 품질 우선 |
 | [`xml-lint/`](xml-lint/) | XML 설정 검사기 | XML 설정 파일의 문법 오류·중복 키·의심 속성을 잡아 주고 속성 정렬까지 포맷해 주는 터미널 스타일 린터 | 품질 우선 |
 | [`commute-dashboard/`](commute-dashboard/) | 출근길 대시보드 | 서울역–판교역 출근길의 다음 열차 카운트다운·막차·시간표·두 지역 날씨·준비물·환승 흐름을 한 화면에 모은 모바일 퍼스트 위젯 | 품질 우선 |
+| [`subwatch/`](subwatch/) | SubWatch | 월간·연간 환산 지출, D-day 배지, 카테고리 SVG 도넛 차트, 해지 예정 토글로 구독·정기결제를 관리하는 가상 데이터 기반 대시보드 | 품질 우선 |
+| [`json-lens/`](json-lens/) | JsonLens | 두 JSON을 좌우 패널에서 포매팅·압축·키 정렬하고, JSON Path 탐색과 추가/삭제/변경 하이라이트 Diff까지 처리하는 순수 구현 개발자 도구 | 품질 우선 |
 
 ## magamcheck — 마감체크
 
@@ -78,6 +80,24 @@
 - 주요 파일: `src/App.tsx`, `src/components/Countdown.tsx`, `TimetableBoard.tsx`, `WeatherCards.tsx`, `Checklist.tsx`, `RouteGuide.tsx`, `RouteMap.tsx`, `src/data/timetable.ts`(출근·퇴근 12편씩 시드), `src/data/weather.ts`
 - 비고: 첫 빌드가 지시서를 어기고 `react-leaflet` 타일 지도를 넣어 빈 박스가 되었고, 수정 라운드에서 의존성째 제거해 SVG 스키매틱으로 교체했습니다. 시간표는 참고용 시드이며 실제 운행과 일치하지 않습니다.
 
+## subwatch — SubWatch (구독·정기결제 관리기)
+
+구독 결제 주기가 월간·연간·주간으로 섞여 있어도 **월간 환산**과 **연간 환산**을 각각 계산해 이번 달 총 지출·연간 합계·결제 예정 금액을 요약 카드로 보여 줍니다. 각 구독에는 다음 결제일까지 남은 일수를 **D-day 배지**로 표시하고(7일 이내 강조, 3일 이내 경고), 무료체험 중인 구독은 `무료체험 D-n (종료 후 월 X원)`으로 따로 알립니다. 카테고리별 비중은 외부 라이브러리 없이 **순수 SVG 도넛 차트**로 그리고, 카드에서 **해지 예정** 토글을 바로 켜고 꿇 수 있으며 해지 예정 구독은 흐리게 `이번 결제 후 종료`로 표시합니다. 추가·수정 모달(입력 검증 포함), 임박순·금액순·이름순 정렬, 카테고리 필터, 다크/라이트 테마를 지원하고 모든 데이터는 localStorage와 FastAPI+SQLite에 저장됩니다. 모든 구독은 가상 샘플(비디오 스트리밍 A, 음악 스트리밍 B 등)입니다.
+
+- 스택: React + TypeScript + Vite, Python(FastAPI) + SQLite
+- 실행: `cd subwatch && npm install && npm run dev` (서버 저장은 `python backend/main.py`)
+- 주요 파일: `src/App.tsx`, `src/lib/subscriptions.ts`(월/연 환산·D-day 계산), `src/lib/storage.ts`, `src/components/Overview.tsx`, `Breakdown.tsx`, `SubscriptionList.tsx`, `SubscriptionModal.tsx`, `CardIllustration.tsx`, `tests/billing.test.mjs`
+- 비고: 빌드 1회 4,470P(품질 우선). AI 뽐내기 게시판에 익명 등록했습니다.
+
+## json-lens — JsonLens (JSON 포매터 & Diff 비교기)
+
+두 JSON을 **A(원본)·B(비교 대상)** 좌우 패널에서 각각 포매팅(2칸·4칸·탭)·압축·중첩 키 정렬·복사·비우기할 수 있고, 입력 즉시 직접 구현한 파서가 오류 줄·열과 한국어 원인을 알려 줍니다. A 패널 위의 **JSON Path 입력창**($.users[0].name 같은 점·대괄호 표기)으로 경로를 찾아 경로·값·타입표로 보여 주고, 항목을 누르면 원문 위치로 이동합니다. **[비교하기]** (Ctrl/Cmd+Enter)로 추가(＋)·삭제(－)·변경(↔)을 색으로 구분하고, 경로 트리 탭과 평평한 경로 목록 탭, 건수 요약을 제공합니다. 사용자 목록·앱 설정·상품 카탈로그 세 가지 가상 프리셋과 다크/라이트 테마를 넣었고, 외부 라이브러리·외부 요청 없이 순수 구현했습니다.
+
+- 스택: React + TypeScript + Vite, Python(FastAPI) + SQLite
+- 실행: `cd json-lens && npm install && npm run dev`
+- 주요 파일: `src/App.tsx`, `src/lib/json.ts`(파서·포매팅·키 정렬), `src/lib/path.ts`(경로 해석), `src/lib/diff.ts`(재귀 Diff), `src/lib/presets.ts`, `src/lib/selfcheck.ts`, `src/components/editor/EditorPanel.tsx`, `src/components/diff/DiffResults.tsx`, `src/components/PathExplorer.tsx`
+- 비고: 빌드 1회 6,139P(품질 우선). 빌드 막판에 플랫폼이 응답 중단을 알렸고(포인트 소진 시점) 그때까지 만든 상태가 저장되어 앱 검증·미리보기(추가 2·삭제 1·변경 2 Diff 포함)는 정상입니다. AI 뽐내기 게시판에 익명 등록했습니다.
+
 ## 포인트 사용 요약
 
 바이브코딩 지원 포인트는 총 40,000P이며, 앱을 빌드할 때마다 소모됩니다.
@@ -99,5 +119,7 @@
 | 2026-12-15 | 출근길 대시보드 빌드 1회 (품질 우선) | 687P | 12,848P |
 | 2026-12-15 | 출근길 대시보드 수정 라운드 1 (Leaflet 제거·SVG 노선도·카운트다운·날씨 정렬 + 자동 보강·자체 검증) | 1,493P | 11,355P |
 | 2026-12-15 | 출근길 대시보드 수정 라운드 2 (노선 스키매틱 380px 정렬·지점명 보정 + 자체 검증 3회) | 746P | 10,609P |
+| 2026-12-16 | SubWatch 빌드 1회 (품질 우선, 메인 GPT-6.2 Astra · 작업 AI Claude Opus 5.5/GPT-6.2 Sol) | 4,470P | 6,139P |
+| 2026-12-16 | JsonLens 빌드 1회 (품질 우선, 막판에 응답 중단 → 빌드된 부분까지 저장) | 6,139P | 0P |
 
-> 참고: 하루결은 화면 미리보기가 뜨지 않은 채 빌드 시도가 여러 번 실패하며 포인트가 소모되었습니다. 남은 포인트(10,609P, 뽐내기 게시 전 기준)는 12-23까지 하루 1회씩 정상 빌드로 소진하는 계획입니다.
+> 참고: 하루결은 화면 미리보기가 뜨지 않은 채 빌드 시도가 여러 번 실패하며 포인트가 소모되었습니다. 12-16 밤 SubWatch·JsonLens 두 앱을 품질 우선으로 빌드해 **12-23 마감 전에 40,000P를 전액 소진**했습니다(잔여 0).
